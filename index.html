@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boca Info | Toda la actualidad Xeneize</title>
+<style>
+:root{--azul:#061d46;--azul2:#0b3472;--amarillo:#ffd21a;--blanco:#fff;--fondo:#f1f3f7;--texto:#10213d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto)}
+.top{background:#04142f;color:white;padding:9px 4%;font-size:13px;display:flex;justify-content:space-between;gap:12px}
+header{background:linear-gradient(110deg,#061b43,#0c3979);color:#fff;padding:24px 4%;border-bottom:5px solid var(--amarillo)}
+.brand{display:flex;align-items:center;gap:18px}.crest{width:78px;height:88px;border:4px solid var(--amarillo);border-radius:35% 35% 43% 43%;display:grid;place-items:center;color:var(--amarillo);font-weight:900;font-size:23px;letter-spacing:1px;position:relative}
+.crest:before{content:"★ ★ ★";position:absolute;top:8px;font-size:10px}.crest span{margin-top:14px}
+h1{font-size:clamp(35px,6vw,66px);font-style:italic;line-height:.9;margin:0;font-weight:900;letter-spacing:-2px}.yellow{color:var(--amarillo)}.tag{margin:12px 0 0;font-style:italic;font-size:19px}
+nav{background:var(--azul);display:flex;gap:0;overflow-x:auto;padding:0 3%;border-bottom:3px solid var(--amarillo)}
+nav a{color:#fff;text-decoration:none;padding:16px 14px;font-weight:bold;font-size:13px;white-space:nowrap}nav a:hover,nav a.active{background:var(--amarillo);color:var(--azul)}
+.wrap{max-width:1250px;margin:22px auto;padding:0 16px}.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.hero{min-height:350px;background:linear-gradient(90deg,rgba(0,0,0,.9),rgba(0,0,0,.1)),linear-gradient(135deg,#123d79,#07152f);border-radius:7px;color:#fff;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.hero:after{content:"CABJ";position:absolute;right:8%;top:15%;font-size:clamp(75px,15vw,180px);font-weight:900;color:#ffffff12;transform:rotate(-12deg)}
+.tagbox{background:var(--amarillo);color:var(--azul);font-weight:900;padding:7px 12px;width:max-content;margin-bottom:15px;z-index:1}.hero h2{font-size:clamp(28px,4vw,46px);max-width:720px;margin:0 0 12px;z-index:1}.hero p{max-width:680px;line-height:1.5;z-index:1}
+.panel{background:#fff;border-radius:7px;overflow:hidden;margin-bottom:14px;box-shadow:0 2px 8px #0a1d3510}.panel h3{margin:0;background:var(--azul);color:#fff;padding:13px 16px;font-size:17px;border-bottom:3px solid var(--amarillo)}
+.panelbody{padding:16px}.match{display:flex;align-items:center;justify-content:space-around;text-align:center;font-weight:900;color:var(--azul);font-size:20px}.match small{display:block;font-size:12px;color:#536078;margin-top:8px}.vs{font-size:15px;color:#65748b}
+.newsheading{margin:24px 0 12px;background:var(--azul);color:white;padding:13px 16px;border-bottom:3px solid var(--amarillo);font-size:19px}
+.newsgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.article{background:#fff;border-radius:7px;overflow:hidden;box-shadow:0 2px 8px #0a1d3510}.artimg{height:120px;background:linear-gradient(135deg,#0b3472,#06152f);display:grid;place-items:center;color:var(--amarillo);font-size:38px;font-weight:900}.arttext{padding:14px}.category{font-size:11px;color:#946e00;font-weight:900;text-transform:uppercase}.article h4{margin:7px 0;font-size:18px;color:var(--azul)}.article p{font-size:14px;line-height:1.45;color:#46536a}.article time{font-size:11px;color:#778196}
+.search{display:flex;gap:8px;margin:18px 0}.search input{flex:1;padding:12px;border:1px solid #cbd2df;border-radius:5px;font-size:15px}
+button{border:0;background:var(--amarillo);color:var(--azul);padding:11px 16px;border-radius:5px;font-weight:900;cursor:pointer}button:hover{filter:brightness(.95)}
+.admin{margin-top:26px}.admin form{display:grid;gap:10px}.admin input,.admin textarea,.admin select{width:100%;padding:11px;border:1px solid #cbd2df;border-radius:5px;font:inherit}.admin textarea{min-height:90px;resize:vertical}.admin label{font-weight:bold;font-size:13px}.admin .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:#667085;line-height:1.5}
+footer{margin-top:35px;background:#04142f;color:#fff;text-align:center;padding:24px;font-size:13px}footer strong{color:var(--amarillo)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.newsgrid{grid-template-columns:1fr 1fr}.hero{min-height:300px}.top{font-size:11px}}
+@media(max-width:520px){.newsgrid{grid-template-columns:1fr}.brand{gap:12px}.crest{width:60px;height:70px;font-size:18px}.tag{font-size:15px}.admin .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><span id="fecha"></span><span>BOCA INFO · INFORMACIÓN XENEIZE</span></div>
+<header><div class="brand"><div class="crest"><span>CABJ</span></div><div><h1>BOCA <span class="yellow">INFO</span></h1><p class="tag">Toda la actualidad del Xeneize</p></div></div></header>
+<nav>
+<a class="active" href="#inicio">INICIO</a><a href="#noticias">NOTICIAS</a><a href="#partidos">PARTIDOS</a><a href="#mercado">MERCADO DE PASES</a><a href="#historia">HISTORIA</a><a href="#publicar">PUBLICAR</a>
+</nav>
+<main class="wrap" id="inicio">
+<div class="grid">
+<section class="hero"><span class="tagbox">PORTADA</span><h2>La pasión Xeneize, minuto a minuto</h2><p>Noticias, información del plantel, partidos y toda la actualidad de Boca Juniors en un solo lugar.</p></section>
+<aside>
+<div class="panel" id="partidos"><h3>⚽ PRÓXIMO PARTIDO</h3><div class="panelbody"><div class="match"><div>🔵🟡<small>BOCA</small></div><div class="vs">VS</div><div>⚽<small>RIVAL</small></div></div><p class="hint">Completá rival, fecha y horario con información confirmada antes de publicar.</p></div></div>
+<div class="panel"><h3>📣 SEGUÍ LA ACTUALIDAD</h3><div class="panelbody">Resultados · Plantel · Noticias · Mercado de pases</div></div>
+</aside></div>
+<div class="search"><input id="buscar" type="search" placeholder="Buscar noticias..." aria-label="Buscar noticias"><button onclick="render()">BUSCAR</button></div>
+<h3 class="newsheading" id="noticias">📰 ÚLTIMAS NOTICIAS</h3>
+<section class="newsgrid" id="lista"></section>
+<section class="panel admin" id="publicar"><h3>✍️ PUBLICAR UNA NOTICIA</h3><div class="panelbody">
+<p class="hint">Este formulario agrega noticias a esta página en el navegador de este dispositivo. Para que otras personas las vean, después tendrás que publicar el sitio en un servicio de alojamiento web.</p>
+<form id="form">
+<label for="titulo">Título de la noticia</label><input id="titulo" required maxlength="100" placeholder="Ej.: Boca se prepara para el próximo partido">
+<div class="row"><div><label for="categoria">Sección</label><select id="categoria"><option>Primera división</option><option>Partidos</option><option>Mercado de pases</option><option>Institucional</option><option>Historia</option></select></div><div><label for="autor">Autor</label><input id="autor" maxlength="40" placeholder="Redacción Boca Info"></div></div>
+<label for="resumen">Resumen</label><textarea id="resumen" required maxlength="260" placeholder="Contá brevemente de qué trata la noticia..."></textarea>
+<button type="submit">PUBLICAR NOTICIA</button>
+</form></div></section>
+<section class="panel" id="mercado"><h3>🔄 MERCADO DE PASES</h3><div class="panelbody">En esta sección podés publicar incorporaciones, salidas y novedades. Diferenciá siempre los anuncios oficiales de los rumores.</div></section>
+<section class="panel" id="historia"><h3>⭐ HISTORIA XENEIZE</h3><div class="panelbody">Un espacio para recordar títulos, ídolos, partidos históricos y la identidad de Boca Juniors.</div></section>
+</main>
+<footer><strong>BOCA INFO</strong> · Toda la actualidad del Xeneize<br><span>Proyecto informativo independiente, no oficial. No representa al Club Atlético Boca Juniors.</span></footer>
+<script>
+const key='bocainfo_noticias_v1';
+const ejemplos=[
+{titulo:'Bienvenidos a Boca Info',categoria:'Institucional',resumen:'Este es tu portal para seguir las novedades de Boca Juniors. Revisá las fuentes y actualizá la información antes de publicar.',autor:'Redacción Boca Info',fecha:new Date().toLocaleDateString('es-AR')},
+{titulo:'Todo lo que tenés que saber del próximo partido',categoria:'Partidos',resumen:'Consultá la fecha, el horario, el estadio y la información confirmada del encuentro.',autor:'Redacción Boca Info',fecha:new Date().toLocaleDateString('es-AR')},
+{titulo:'Actualidad del plantel Xeneize',categoria:'Primera división',resumen:'En esta sección vas a encontrar novedades del equipo, entrenamientos y declaraciones.',autor:'Redacción Boca Info',fecha:new Date().toLocaleDateString('es-AR')}
+];
+function getNews(){try{return JSON.parse(localStorage.getItem(key))||ejemplos}catch(e){return ejemplos}}
+function render(){
+ const q=document.getElementById('buscar').value.toLowerCase();
+ const items=getNews().filter(n=>(n.titulo+' '+n.categoria+' '+n.resumen).toLowerCase().includes(q));
+ document.getElementById('lista').innerHTML=items.map(n=>`<article class="article"><div class="artimg">CABJ</div><div class="arttext"><span class="category">${esc(n.categoria)}</span><h4>${esc(n.titulo)}</h4><p>${esc(n.resumen)}</p><time>${esc(n.fecha)} · ${esc(n.autor||'Redacción Boca Info')}</time></div></article>`).join('')||'<p>No se encontraron noticias.</p>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const news=getNews();
+ news.unshift({titulo:document.getElementById('titulo').value.trim(),categoria:document.getElementById('categoria').value,resumen:document.getElementById('resumen').value.trim(),autor:document.getElementById('autor').value.trim()||'Redacción Boca Info',fecha:new Date().toLocaleDateString('es-AR')});
+ localStorage.setItem(key,JSON.stringify(news));e.target.reset();render();document.getElementById('noticias').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('buscar').addEventListener('input',render);
+document.getElementById('fecha').textContent=new Date().toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+render();
+</script>
+</body></html>
